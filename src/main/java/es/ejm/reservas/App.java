@@ -1,7 +1,10 @@
 package es.ejm.reservas;
 
+import es.ejm.reservas.vista.MainFX;
+import javafx.application.Application;
+
 public class App {
     public static void main(String[] args) {
-        System.out.println("Reservas de equipo - JDBC");
+        Application.launch(MainFX.class, args);
     }
 }

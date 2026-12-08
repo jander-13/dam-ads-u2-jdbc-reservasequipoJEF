@@ -1,20 +1,31 @@
 package es.ejm.reservas.modelo;
 
-import java.sql.Time;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class Reserva {
-    private String idReserva;
+    private int idReserva;
     private LocalDate fecha;
-    private String horaInicio;
-    private String horaFin;
+    private LocalTime horaInicio;
+    private LocalTime horaFin;
     private Profesor profesor;
     private Espacio espacio;
     private int numeroAsistentes;
-    private String estado;
+    private EstadoReserva estado;
     private String motivo;
 
-    public Reserva(String idReserva, LocalDate fecha, String horaInicio, String horaFin, Profesor profesor, Espacio espacio, int numeroAsistentes, String estado, String motivo) {
+    public Reserva(LocalDate fecha, LocalTime horaInicio, LocalTime horaFin, Profesor profesor, Espacio espacio, int numeroAsistentes, EstadoReserva estado, String motivo) {
+        this.fecha = fecha;
+        this.horaInicio = horaInicio;
+        this.horaFin = horaFin;
+        this.profesor = profesor;
+        this.espacio = espacio;
+        this.numeroAsistentes = numeroAsistentes;
+        this.estado = estado;
+        this.motivo = motivo;
+    }
+
+    public Reserva(int idReserva, LocalDate fecha, LocalTime horaInicio, LocalTime horaFin, Profesor profesor, Espacio espacio, int numeroAsistentes, EstadoReserva estado, String motivo) {
         this.idReserva = idReserva;
         this.fecha = fecha;
         this.horaInicio = horaInicio;
@@ -26,11 +37,11 @@ public class Reserva {
         this.motivo = motivo;
     }
 
-    public String getIdReserva() {
+    public int getIdReserva() {
         return idReserva;
     }
 
-    public void setIdReserva(String idReserva) {
+    public void setIdReserva(int idReserva) {
         this.idReserva = idReserva;
     }
 
@@ -42,19 +53,19 @@ public class Reserva {
         this.fecha = fecha;
     }
 
-    public String getHoraInicio() {
+    public LocalTime getHoraInicio() {
         return horaInicio;
     }
 
-    public void setHoraInicio(String horaInicio) {
+    public void setHoraInicio(LocalTime horaInicio) {
         this.horaInicio = horaInicio;
     }
 
-    public String getHoraFin() {
+    public LocalTime getHoraFin() {
         return horaFin;
     }
 
-    public void setHoraFin(String horaFin) {
+    public void setHoraFin(LocalTime horaFin) {
         this.horaFin = horaFin;
     }
 
@@ -82,11 +93,11 @@ public class Reserva {
         this.numeroAsistentes = numeroAsistentes;
     }
 
-    public String getEstado() {
+    public EstadoReserva getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
 
@@ -96,5 +107,10 @@ public class Reserva {
 
     public void setMotivo(String motivo) {
         this.motivo = motivo;
+    }
+
+    @Override
+    public String toString() {
+        return "Reserva " + idReserva + " (" + fecha + ")";
     }
 }

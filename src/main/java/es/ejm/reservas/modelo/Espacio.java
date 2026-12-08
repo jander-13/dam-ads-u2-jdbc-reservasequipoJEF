@@ -1,7 +1,7 @@
 package es.ejm.reservas.modelo;
 
 public class Espacio {
-    private String idEspacio;
+    private int idEspacio;
     private String nombre;
     private String tipo;
     private String ubicacion;
@@ -9,7 +9,16 @@ public class Espacio {
     private String equipamiento;
     private boolean disponible;
 
-    public Espacio(String idEspacio, String nombre, String tipo, String ubicacion, int capacidad, String equipamiento, boolean disponible) {
+    public Espacio(String nombre, String tipo, String ubicacion, int capacidad, String equipamiento, boolean disponible) {
+        this.nombre = nombre;
+        this.tipo = tipo;
+        this.ubicacion = ubicacion;
+        this.capacidad = capacidad;
+        this.equipamiento = equipamiento;
+        this.disponible = disponible;
+    }
+
+    public Espacio(int idEspacio, String nombre, String tipo, String ubicacion, int capacidad, String equipamiento, boolean disponible) {
         this.idEspacio = idEspacio;
         this.nombre = nombre;
         this.tipo = tipo;
@@ -19,11 +28,11 @@ public class Espacio {
         this.disponible = disponible;
     }
 
-    public String getIdEspacio() {
+    public int getIdEspacio() {
         return idEspacio;
     }
 
-    public void setIdEspacio(String idEspacio) {
+    public void setIdEspacio(int idEspacio) {
         this.idEspacio = idEspacio;
     }
 
@@ -73,5 +82,10 @@ public class Espacio {
 
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
+    }
+
+    @Override
+    public String toString() {
+        return nombre;
     }
 }
